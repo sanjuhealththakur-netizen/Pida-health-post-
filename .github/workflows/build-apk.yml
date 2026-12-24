@@ -20,21 +20,22 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Extract Project
         run: |
           mkdir project
           unzip -q 'पिण्डा-स्वास्थ्य-चौकी.zip' -d project
-          chmod +x project/gradlew
+          cd project/pinda_apk_project
+          chmod +x gradlew
 
       - name: Build APK
         run: |
-          cd project
+          cd project/pinda_apk_project
           ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Pinda-Health-Post-APK
-          path: project/app/build/outputs/apk/debug/*.apk
+          path: project/pinda_apk_project/app/build/outputs/apk/debug/*.apk
