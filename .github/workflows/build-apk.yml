@@ -26,16 +26,15 @@ jobs:
         run: |
           mkdir project
           unzip -q 'पिण्डा-स्वास्थ्य-चौकी.zip' -d project
-          cd project/pinda_apk_project
-          chmod +x gradlew
+          chmod +x project/gradlew
 
       - name: Build APK
         run: |
-          cd project/pinda_apk_project
+          cd project
           ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Pinda-Health-Post-APK
-          path: project/pinda_apk_project/app/build/outputs/apk/debug/*.apk
+          path: project/app/build/outputs/apk/debug/*.apk
