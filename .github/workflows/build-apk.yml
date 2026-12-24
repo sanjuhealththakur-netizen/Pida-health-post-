@@ -4,8 +4,6 @@ name: Build Pinda Health APK
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'Pinda-Health-Post-APK-Build-Project.zip'
 
 jobs:
   build:
@@ -26,17 +24,17 @@ jobs:
 
       - name: Extract Project
         run: |
-          unzip -q Pinda-Health-Post-APK-Build-Project.zip
-          cd pinda_apk_project
-          chmod +x gradlew
+          mkdir project
+          unzip -q 'पिण्डा-स्वास्थ्य-चौकी.zip' -d project
+          chmod +x project/gradlew
 
       - name: Build APK
         run: |
-          cd pinda_apk_project
+          cd project
           ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Pinda-Health-Post-APK
-          path: pinda_apk_project/app/build/outputs/apk/debug/*.apk
+          path: project/app/build/outputs/apk/debug/*.apk
