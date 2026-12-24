@@ -1,0 +1,42 @@
+
+name: Build Pinda Health APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Pinda-Health-Post-APK-Build-Project.zip'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Extract Project
+        run: |
+          unzip -q Pinda-Health-Post-APK-Build-Project.zip
+          cd pinda_apk_project
+          chmod +x gradlew
+
+      - name: Build APK
+        run: |
+          cd pinda_apk_project
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pinda-Health-Post-APK
+          path: pinda_apk_project/app/build/outputs/apk/debug/*.apk
